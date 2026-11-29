@@ -40,6 +40,14 @@ public class PlayerMovement : MonoBehaviour
         if (_isStratagem)
         {
             // Debug.Log("Stratagem");
+            if (MissionManager.Instance.IsFinalMission)
+            {
+                StratagemSystem.Instance.SetFinalList(true);
+            }
+            else
+            {
+                StratagemSystem.Instance.SetFinalList(false);
+            }
             _stratagemSystem.InputStratagem();
         }
         else

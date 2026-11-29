@@ -24,15 +24,16 @@ public class StratagemSystem : MonoBehaviour
     [SerializeField] private List<StratagemData> _listCheckStratagem;
     public List<StratagemData> ListStratagemData => _listStratagemData;
     public List<StratagemData> ListCheckStratagem => _listCheckStratagem;
-    
-    [SerializeField] private StratagemData _finalStratagemData;
-    public StratagemData FinalStratagemData => _finalStratagemData;
+
+    [SerializeField] private List<StratagemData> _finalStratagemData = new();
     
     private BeaconSystem _beaconSystem;
     
     public event Action<List<StratagemData>> OnBeaconDataChanged;
+    public event Action<StratagemData> OnFinalBeaconChanged;
     public event Action<List<ArrowType>, List<StratagemData>> OnStratagemInputChanged;
-    public event Action<StratagemData> OnFinalMissionActive;
+    public event Action<List<ArrowType>, StratagemData> OnFinalInputChanged;
+    public event Action<StratagemData> OnFinalMissionStratagem;
 
     private void Awake()
     {
@@ -59,6 +60,18 @@ public class StratagemSystem : MonoBehaviour
         _aKey.action.Disable();
         _sKey.action.Disable();
         _dKey.action.Disable();
+    }
+
+    public void SetFinalList(bool final)
+    {
+        if (final)
+        {
+            _listCheckStratagem = new(_finalStratagemData);
+        }
+        else
+        {
+            _listCheckStratagem = new(_listStratagemData);
+        }
     }
 
     public void InputStratagem()
@@ -96,6 +109,19 @@ public class StratagemSystem : MonoBehaviour
             OnStratagemInputChanged?.Invoke(_listInputStratagem, _listStratagemData);
         }
     }
+    
+    public void RandomStratagemArrow()
+    {
+        for (int i = 0; i < 6; i++)
+        {
+            int rand = Random.Range(0, (int)ArrowType.Max);
+            ArrowType arrowType = (ArrowType)rand;
+
+            _finalStratagemData[0].Stratagem.Add(arrowType);
+        }
+        
+        OnFinalMissionStratagem?.Invoke(_finalStratagemData[0]);
+    }
 
     private void CallStratagem()
     {
@@ -120,20 +146,6 @@ public class StratagemSystem : MonoBehaviour
         // 데이터 리스트 -> 체크용 리스트에 복사
         _listCheckStratagem = new(_listStratagemData);
         // UI 로 전달
-    }
-
-    public void RandomStratagemArrow()
-    {
-        _finalStratagemData = new();
-        for (int i = 0; i < 6; i++)
-        {
-            int rand = Random.Range(0, (int)ArrowType.Max);
-            ArrowType arrowType = (ArrowType)rand;
-
-            _finalStratagemData.Stratagem.Add(arrowType);
-        }
-        
-        OnFinalMissionActive?.Invoke(_finalStratagemData);
     }
 
     private void InputKeyDown(ArrowType arrowType)

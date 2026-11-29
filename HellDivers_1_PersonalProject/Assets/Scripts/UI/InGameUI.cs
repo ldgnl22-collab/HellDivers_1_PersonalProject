@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Analytics;
 using UnityEngine.UI;
 
 public class InGameUI : MonoBehaviour
@@ -36,7 +37,7 @@ public class InGameUI : MonoBehaviour
         MissionManager.Instance.OnMissionUpdate += SetMissionInfo;
         StratagemSystem.Instance.OnBeaconDataChanged += SetArrowPanel;
         StratagemSystem.Instance.OnStratagemInputChanged += CheckInputArrow;
-        StratagemSystem.Instance.OnFinalMissionActive += SetFinalArrow;
+        StratagemSystem.Instance.OnFinalMissionStratagem += SetFinalArrow;
     }
 
     private void OnDisable()
@@ -47,7 +48,7 @@ public class InGameUI : MonoBehaviour
         MissionManager.Instance.OnMissionUpdate -= SetMissionInfo;
         StratagemSystem.Instance.OnBeaconDataChanged -= SetArrowPanel;
         StratagemSystem.Instance.OnStratagemInputChanged -= CheckInputArrow;
-        StratagemSystem.Instance.OnFinalMissionActive -= SetFinalArrow;
+        StratagemSystem.Instance.OnFinalMissionStratagem -= SetFinalArrow;
     }
 
     private void SetFinalArrow(StratagemData data)
@@ -82,11 +83,6 @@ public class InGameUI : MonoBehaviour
             if (progressData[i].IsClear)
             {
                 continue;
-            }
-
-            if (data[i].MissionType == MissionType.Max)
-            {
-                MissionManager.Instance.SetFinalMission(true);
             }
 
             _missionDetail.text = data[i].Detail;

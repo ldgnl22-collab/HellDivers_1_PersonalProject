@@ -10,8 +10,10 @@ public class MissionManager : MonoBehaviour
     [SerializeField] private List<MissionData> _listMissionData = new List<MissionData>();
     private List<MissionProgress> _listMissionProgress =  new List<MissionProgress>();
 
-    private bool _isFinalMission;
+    [SerializeField] private bool _isFinalMission;
     public bool IsFinalMission => _isFinalMission;
+    
+    [SerializeField] private GameObject FinalMissionPrefab;
     
     public event Action<List<MissionData>, List<MissionProgress>> OnMissionUpdate;
     public event Action OnFinalMission;
@@ -22,10 +24,16 @@ public class MissionManager : MonoBehaviour
         SetSingleton();
     }
 
+    private void Start()
+    {
+        SetFinalMission(false);
+        FinalMissionPrefab.SetActive(false);
+        OnMissionUpdate?.Invoke(_listMissionData, _listMissionProgress);
+    }
+
     public void SetFinalMission(bool isFinal)
     {
         _isFinalMission = isFinal;
-        OnFinalMission?.Invoke();
     }
     
     public MissionData GetMissionData(int id)
@@ -36,6 +44,28 @@ public class MissionManager : MonoBehaviour
     public MissionProgress GetMissionProgress(int id)
     {
         return _listMissionProgress[id];
+    }
+
+    private void FinalMissionActive()
+    {
+        if (CheckAllClear())
+        {
+            FinalMissionPrefab.SetActive(true);
+            OnFinalMission?.Invoke();
+        }
+    }
+
+    private bool CheckAllClear()
+    {
+        for (int i = 0; i < _listMissionData.Count - 1; i++)
+        {
+            if (!_listMissionProgress[i].IsClear)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     // 미션 진행도 추가 ('count'는 1 혹은 누적된 점수 값)
@@ -52,6 +82,7 @@ public class MissionManager : MonoBehaviour
             if (missionType == _listMissionData[i].MissionType)
             {
                 _listMissionProgress[i].AddProgress(_listMissionData[i], count);
+                FinalMissionActive();
                 OnMissionUpdate?.Invoke(_listMissionData, _listMissionProgress);
 
                 return;
@@ -88,7 +119,6 @@ public class MissionManager : MonoBehaviour
     {
         // InitMissionData();
         InitProgressData();
-        SetFinalMission(false);
     }
     
     private void SetSingleton()

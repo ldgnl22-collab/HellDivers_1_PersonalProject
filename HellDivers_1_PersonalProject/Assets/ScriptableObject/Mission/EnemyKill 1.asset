@@ -15,5 +15,5 @@ MonoBehaviour:
   _id: 2
   _missionType: 0
   _detail: Kill 5 Enemies
-  _targetValue: 2
+  _targetValue: 1
   _reward: 0

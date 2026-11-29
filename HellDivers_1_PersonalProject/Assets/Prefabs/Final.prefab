@@ -604,6 +604,7 @@ GameObject:
   - component: {fileID: 4920279182463309019}
   - component: {fileID: 6475941761429633373}
   - component: {fileID: 1355867846294405970}
+  - component: {fileID: 1837486099087557410}
   - component: {fileID: 9001262546457365961}
   - component: {fileID: 2551676347448213286}
   - component: {fileID: 2401824903163158803}
@@ -687,6 +688,21 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1837486099087557410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7648866368203178933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c396dd068aff76c4bae68f67efbcebbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FinalHost
+  _playerLayer:
+    serializedVersion: 2
+    m_Bits: 512
 --- !u!65 &9001262546457365961
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -15,5 +15,5 @@ MonoBehaviour:
   _id: 3
   _missionType: 0
   _detail: Kill 7 Enemies
-  _targetValue: 3
+  _targetValue: 1
   _reward: 0

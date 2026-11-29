@@ -16,9 +16,6 @@ public class Escape : BeaconLanding, IBeacon
     {
         if (IsPlayerEnter)
         {
-            Debug.Log("탈출 비컨 활성화");
-            
-            StratagemSystem.Instance.RandomStratagemArrow();
         }
     }
 }

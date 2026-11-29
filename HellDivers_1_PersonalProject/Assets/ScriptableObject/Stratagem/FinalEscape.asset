@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FinalEscape
   m_EditorClassIdentifier: Assembly-CSharp::StratagemData
   _name: 
-  _stratagem: 000000000000000000000000000000000000000000000000
+  _stratagem: 
   _beaconPrefab: {fileID: 1560475065182903794, guid: 39f4001d322f90c45b9348c28927c439, type: 3}
   _beaconType: 3
   _useType: 0
